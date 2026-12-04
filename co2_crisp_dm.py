@@ -1,7 +1,7 @@
 # %% [markdown]
 # # Global CO₂ Emissions — CRISP-DM Data Visualization Project
 # **Course:** CSCC 44 — Final Project
-# **Group members:** *(write the complete names of all members here)*
+# **Group members:** Perocillo, Roa, Sambaan
 # **Dataset:** Our World in Data — CO₂ and Greenhouse Gas Emissions (`visualizing_global_co2_data.csv`)
 #
 # ---
