@@ -15,7 +15,6 @@
 # 4. Examine the relationship between GDP, population and CO₂.
 # 5. Group countries with similar emission profiles (clustering) and predict emissions (regression).
 #
-# **Success criteria:** clear, reproducible visualizations that answer each question, and models evaluated with silhouette score (clustering) and R² / RMSE (regression).
 
 # %%
 # Setup
@@ -111,7 +110,7 @@ c[clean_cols].to_csv("co2_cleaned.csv", index=False)
 print("Saved co2_cleaned.csv")
 
 # %% [markdown]
-# ## Phase 4a — Exploratory Visualizations (answering the guiding questions)
+# ## Phase 4a — Exploratory Visualizations
 # ### Q1. How have global emissions changed over time?
 
 # %%
@@ -299,7 +298,7 @@ save("12_regression")
 
 # %% [markdown]
 # ## Phase 5 — Evaluation
-# The cell below prints the key findings so they always match the data. Use them in the report and video.
+# The cell below prints the key findings so they always match the data.
 
 # %%
 w_last = world.dropna(subset=["co2"]).iloc[-1]
@@ -316,13 +315,3 @@ print(f"4. Global fuel split in {int(fm.year)}: " + ", ".join(f"{f.replace('_co2
 print(f"5. Correlation (log) of GDP with CO2: {corr.loc['gdp','co2']:.2f}; population with CO2: {corr.loc['population','co2']:.2f}.")
 print(f"6. Clustering: {K} groups, silhouette = {silhouette_score(Xs, km.labels_):.2f}.")
 print(f"7. Regression: best model = {best}, R² = {results.set_index('Model').loc[best,'R²']:.3f} on unseen later years.")
-
-# %% [markdown]
-# **Evaluation against the objectives**
-# - Objectives 1-4 are answered directly by the visualizations (Q1-Q5).
-# - Objective 5: clustering separates countries by income level and fuel profile (low-income/low-emission, coal-dependent, oil-dependent, gas & oil-rich). The regression predicts a country's total emissions well from GDP, population and year, so economic size and population explain most of the variation in *total* emissions.
-#
-# **Limitations:** missing GDP data restricts modeling to recent years; emissions here are *territorial* (production-based) and exclude trade-adjusted consumption emissions; K-Means assumes roughly spherical clusters.
-#
-# ## Phase 6 — Deployment
-# Deliverables: this notebook, `co2_cleaned.csv`, the `figures/` folder, the written report, and the demo video link (in a `.txt` file), all zipped and submitted.
